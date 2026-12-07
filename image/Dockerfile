@@ -272,6 +272,18 @@ EOF
 RUN curl --proto '=https' --tlsv1.2 -sSfL https://run.surfpool.run/ | bash
 RUN bash -lc 'npx -y skills add https://github.com/solana-foundation/solana-dev-skill --skill \* -y -g'
 
+RUN <<'EOF'
+    bash -lc '
+        npm i -g solc
+        npm cache clean --force
+    '
+EOF
+RUN <<'EOF'
+    cd /usr/local/bin
+    wget -O solc https://binaries.soliditylang.org/linux-`sed -e s/'^x86_64$'/amd64/ -e s/'^aarch64$'/arm64/ <<<$HOSTTYPE`/solc-linux-`sed -e s/'^x86_64$'/amd64/ -e s/'^aarch64$'/arm64/ <<<$HOSTTYPE`-latest
+    chmod a+x ./solc
+EOF
+
 COPY ./launch-this-ide.bash /usr/local/bin/
 CMD ["/usr/bin/env", "launch-this-ide.bash"]
 
