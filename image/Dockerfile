@@ -263,14 +263,14 @@ ENV PATH="$PATH:/usr/local/go/bin"
 COPY --from=golang-builder /root/go/ /root/go/
 
 # 安装 Solana 开发环境
-RUN if ! ([ linux-gnu = $OSTYPE ] && [ aarch64 = $HOSTTYPE ]); then curl -sSfL https://release.anza.xyz/stable/install | sh; fi
-RUN <<'EOF'
-    apt_install() { apt update; apt install -y "$@"; apt autopurge -y; apt clean; rm -rf /var/lib/apt/lists/*; } >/dev/null
-    apt_install build-essential pkg-config libssl-dev libudev-dev llvm libclang-dev protobuf-compiler
-    bash -lc 'cargo install anchor-cli --locked --force'
-EOF
-RUN curl --proto '=https' --tlsv1.2 -sSfL https://run.surfpool.run/ | bash
-RUN bash -lc 'npx -y skills add https://github.com/solana-foundation/solana-dev-skill --skill \* -y -g'
+#RUN if ! ([ linux-gnu = $OSTYPE ] && [ aarch64 = $HOSTTYPE ]); then curl -sSfL https://release.anza.xyz/stable/install | sh; fi
+#RUN <<'EOF'
+#    apt_install() { apt update; apt install -y "$@"; apt autopurge -y; apt clean; rm -rf /var/lib/apt/lists/*; } >/dev/null
+#    apt_install build-essential pkg-config libssl-dev libudev-dev llvm libclang-dev protobuf-compiler
+#    bash -lc 'cargo install anchor-cli --locked --force'
+#EOF
+#RUN curl --proto '=https' --tlsv1.2 -sSfL https://run.surfpool.run/ | bash
+#RUN bash -lc 'npx -y skills add https://github.com/solana-foundation/solana-dev-skill --skill \* -y -g'
 
 RUN <<'EOF'
     bash -lc '
